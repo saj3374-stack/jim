@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>UBER Customer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>UBER Customer Booking</h1>
+
+<form action="/insert" method="POST">
+<input type="text" name="name" placeholder="Name" required>
+<input type="text" name="mobile" placeholder="Mobile" required>
+<input type="number" name="amount" placeholder="Amount" required>
+<input type="text" name="location" placeholder="Location" required>
+
+<button type="submit">Add Customer</button>
+</form>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Mobile</th>
+<th>Amount</th>
+<th>Location</th>
+<th>Action</th>
+</tr>
+
+{% for c in customers %}
+<tr>
+
+<form action="/update" method="POST">
+<td><input type="text" name="name" value="{{c.name}}"></td>
+<td><input type="text" name="mobile" value="{{c.mobile}}" readonly></td>
+<td><input type="number" name="amount" value="{{c.amount}}"></td>
+<td><input type="text" name="location" value="{{c.location}}"></td>
+
+<td>
+<button type="submit">Update</button>
+<a href="/delete/{{c.mobile}}" class="delete">Delete</a>
+</td>
+
+</form>
+
+</tr>
+{% endfor %}
+
+</table>
+
+
+</body>
+</html>

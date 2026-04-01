@@ -1,0 +1,52 @@
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+h1{
+background:#000;
+color:white;
+padding:15px;
+}
+
+form{
+margin:20px;
+}
+
+input{
+padding:8px;
+margin:5px;
+}
+
+button{
+background:green;
+color:white;
+border:none;
+padding:8px 15px;
+cursor:pointer;
+}
+
+table{
+width:80%;
+margin:auto;
+background:white;
+border-collapse:collapse;
+}
+
+table,th,td{
+border:1px solid gray;
+padding:10px;
+}
+
+th{
+background:rgb(18, 2, 22);
+color:white;
+}
+
+.delete{
+background:red;
+color:white;
+padding:6px 10px;
+text-decoration:none;
+}
